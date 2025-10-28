@@ -1,6 +1,11 @@
 import ReactGA from 'react-ga4';
 
-const MEASUREMENT_ID = process.env.REACT_APP_GA_MEASUREMENT_ID;
+// Debug environment variables
+console.log('Debug - VITE_GA_MEASUREMENT_ID:', import.meta.env.VITE_GA_MEASUREMENT_ID);
+console.log('Debug - REACT_APP_GA_MEASUREMENT_ID:', process.env.REACT_APP_GA_MEASUREMENT_ID);
+console.log('Debug - All import.meta.env:', import.meta.env);
+
+const MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || process.env.REACT_APP_GA_MEASUREMENT_ID;
 
 // Initialize Google Analytics
 export const initGA = () => {
